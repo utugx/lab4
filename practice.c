@@ -8,6 +8,18 @@ struct point
     struct point *next;
 }; 
 
+void AddToHead(struct point **head, int x, int y) {
+    if (!head) return;
+
+    struct point *ptrIx = (struct point *)malloc(sizeof(struct point));
+    if (!ptrIx) return;
+
+    ptrIx->x = x;
+    ptrIx->y = y;
+    ptrIx->next = *head;
+    *head = ptrIx;
+}
+
 int main()
 {
     struct point *head = NULL;
@@ -41,3 +53,4 @@ int main()
         ptrIx = ptrIx->next;
     }
 }
+
