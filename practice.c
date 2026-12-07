@@ -20,6 +20,33 @@ void AddToHead(struct point **head, int x, int y) {
     *head = ptrIx;
 }
 
+struct point *addToTail(struct point **list, int x, int y)
+{
+    struct point *PtrIx = (struct point *)malloc(sizeof(struct point));
+    if (PtrIx)
+    {
+        PtrIx->x = x;
+        PtrIx->y = y;
+        PtrIx->next = NULL;
+
+        if (*list == NULL)
+        {
+            *list = PtrIx;
+        }
+        else
+        {
+            struct point *current = *list;
+            while (current->next != NULL)
+            {
+                current = current->next;
+            }
+            current->next = PtrIx;
+        }
+        return PtrIx;
+    }
+    return NULL;
+}
+
 int main()
 {
     struct point *head = NULL;
