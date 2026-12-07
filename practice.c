@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct point 
+{ 
+    int x;  
+    int y; 
+    struct point *next;
+}; 
+
+int main()
+{
+    struct point *head = NULL;
+    struct point *el1 = (struct point*)malloc(sizeof(struct point));
+    
+    head = el1;
+    el1->x = 1;
+    el1->y = 2;
+    el1->next = NULL;
+
+    struct point *el2 = (struct point*)malloc(sizeof(struct point));
+    
+    el2->x = 4;
+    el2->y = 5;
+    el2->next = NULL;
+
+    struct point *el3 = (struct point*)malloc(sizeof(struct point));
+    
+    el3->x = 3;
+    el3->y = 6;
+    el3->next = NULL;
+
+    el1->next = el2;
+    el2->next = el3;
+
+    struct point *ptrIx = NULL;
+    ptrIx = head;
+
+    while (ptrIx){
+        printf("point(%d, %d)\n", ptrIx->x, ptrIx->y);
+        ptrIx = ptrIx->next;
+    }
+}
